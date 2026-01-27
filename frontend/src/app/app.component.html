@@ -1,0 +1,53 @@
+<div style="padding: 20px; font-family: Arial, sans-serif;">
+  <h1>NBP Currency Fetcher</h1>
+  
+  <div style="margin-bottom: 20px;">
+    <button (click)="fetchFromNBP()" style="padding: 10px 20px; font-size: 16px;">
+      Pobierz aktualne kursy z NBP
+    </button>
+  </div>
+
+  <div style="margin-bottom: 20px; background: #f0f0f0; padding: 10px;">
+    <h3>Filtrowanie</h3>
+    <label>Rok: 
+      <select [(ngModel)]="selectedYear" (change)="filterData()">
+        <option value="">Wszystkie</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+      </select>
+    </label>
+    
+    <label style="margin-left: 20px;">Kwartał: 
+      <select [(ngModel)]="selectedQuarter" (change)="filterData()">
+        <option value="">Wszystkie</option>
+        <option value="1">Q1</option>
+        <option value="2">Q2</option>
+        <option value="3">Q3</option>
+        <option value="4">Q4</option>
+      </select>
+    </label>
+  </div>
+
+  <table border="1" cellpadding="10" style="border-collapse: collapse; width: 100%;">
+    <thead>
+      <tr style="background-color: #333; color: white;">
+        <th>Data</th>
+        <th>Waluta</th>
+        <th>Kurs</th>
+        <th>Rok</th>
+        <th>Kwartał</th>
+        <th>Miesiąc</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rate of filteredRates">
+        <td>{{ rate.rate_date }}</td>
+        <td><strong>{{ rate.currency_code }}</strong></td>
+        <td>{{ rate.rate }}</td>
+        <td>{{ rate.year }}</td>
+        <td>Q{{ rate.quarter }}</td>
+        <td>{{ rate.month }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
